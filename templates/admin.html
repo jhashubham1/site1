@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Projects by Shubham Jha</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles4.css') }}">
+</head>
+<body>
+    <div class="spacer">
+        <h1 class="h11">Admin Panel</h1>
+    </div>
+    <div class="content">
+        <p class="p1">Welcome to the Admin Panel.</p>
+        <p class="p2">Here you can manage your projects and settings.</p>
+    </div>
+
+    <div class="controls">
+        <p class="control1">Edit about page:</p>
+        <form method="post" action="/edit" class="form">
+            <textarea id="about-content" name="about-content" class="textarea" rows="10" cols="50" placeholder="Edit about page content here...">{{ about_content }}</textarea><br><br>
+            <input type="submit" value="Update About Page" class="button">
+        </form>
+        <p class="control2">Add new project:</p>
+        <form method="post" action="/add-project" class="form">
+            <input type="text" id="project-name" name="project-name" class="input" placeholder="Project Name" required><br><br>
+            <input type="text" id="project-description" name="project-description" class="input" placeholder="Project Description" required><br><br>
+            <input type="text" id="project-link" name="project-link" class="input" placeholder="Project Download Link" required><br><br>
+            <input type="submit" value="Add Project" class="button">
+    </div>
+
+    <div class="nav">
+        <button class="button" onclick="location.href='/'">Home</button>
+        <button class="button" onclick="location.href='/about'">About</button>
+        <button class="button" onclick="location.href='/projects'">Projects</button>
+        <button class="button" onclick="location.href='/contact'">Contact</button>
+    </div>
+</body>
+</html>
